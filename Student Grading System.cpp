@@ -2,18 +2,16 @@
 using namespace std;
 void Data_Entery(string name[], int marks[])
 {
-    for (int i = 0; i < 30; i++)
+    for (int i = 0; i < 10; i++)
     {
-        cout << "Enter student name " << endl;
-        cin >> name[i];
-        cout << "Enter student marks " << endl;
-        cin >> marks[i];
+        cout << "Enter student name and marks" << endl;
+        cin >> name[i] >> marks[i];
     }
 }
 void Display_Data(string name[], int marks[])
 {
     cout << "Name\t\tMarks" << endl;
-    for (int i = 0; i < 30; i++)
+    for (int i = 0; i < 10; i++)
     {
         cout << name[i] << "\t\t" << marks[i] << endl;
     }
@@ -21,7 +19,7 @@ void Display_Data(string name[], int marks[])
 void Lowest_Marks(int marks[])
 {
     int lowest = marks[0];
-    for (int i = 1; i < 30; i++)
+    for (int i = 1; i < 10; i++)
     {
         if (marks[i] < lowest)
         {
@@ -33,7 +31,7 @@ void Lowest_Marks(int marks[])
 void Highest_Marks(int marks[])
 {
     int highest = marks[0];
-    for (int i = 1; i < 30; i++)
+    for (int i = 1; i < 10; i++)
     {
         if (marks[i] > highest)
         {
@@ -45,15 +43,15 @@ void Highest_Marks(int marks[])
 void Average(int marks[])
 {
     int sum = 0;
-    for (int i = 0; i < 30; i++)
+    for (int i = 0; i < 10; i++)
     {
         sum = sum + marks[i];
     }
-    cout << "Average marks are " << sum / 30 << endl;
+    cout << "Average marks are " << sum / 10 << endl;
 }
 void Grades(int marks[])
 {
-    for (int i = 0; i < 30; i++)
+    for (int i = 0; i < 10; i++)
     {
         if (marks[i] >= 90)
         {
@@ -80,8 +78,8 @@ void Grades(int marks[])
 int main()
 {
     int choice;
-    string name[30];
-    int marks[30];
+    string name[10];
+    int marks[10];
     cout << "========================STUDENT GRADING SYSTEM========================\n\n\n";
     do
     {
@@ -94,6 +92,13 @@ int main()
         cout << "7.Exit" << endl;
         cout << "Enter your choice: ";
         cin >> choice;
+        if (cin.fail())
+        {
+            cin.clear();
+            cin.ignore(1000, '\n');
+            cout << "Invalid choice. Please enter a number." << endl;
+            continue;
+        }
         switch (choice)
         {
         case 1:
@@ -122,6 +127,6 @@ int main()
         }
     }
 
-    while (1 != 7);
+    while (choice != 7);
     return 0;
 }
